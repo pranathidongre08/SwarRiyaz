@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated musician profile, practice totals, game summary stats, and SwarRiyaz audio preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Musician display name shown across the studio.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified account email address (PII, owner-only).",
+          "maxLength": 160
+        },
+        "contact": {
+          "type": "string",
+          "description": "Optional phone number or contact label (PII, owner-only).",
+          "maxLength": 120
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional HTTPS avatar URL (no base64 blobs).",
+          "maxLength": 500
+        },
+        "defaultScale": {
+          "type": "string",
+          "description": "Default Shruti scale.",
+          "enum": [
+            "A2", "A#2", "B2", "C3", "C#3", "D3", "D#3", "E3", "F3", "F#3",
+            "G3", "G#3", "A3", "A#3", "B3", "C4", "C#4", "D4", "D#4", "E4"
+          ]
+        },
+        "defaultBpm": {
+          "type": "integer",
+          "description": "Default Tabla tempo in BPM (40-200)."
+        },
+        "tanpuraStyle": {
+          "type": "string",
+          "description": "Tanpura first string tuning style.",
+          "enum": ["Pa", "Ma"]
+        },
+        "tanpuraVolume": {
+          "type": "integer",
+          "description": "Tanpura volume percentage (0-100)."
+        },
+        "tanpuraSpeed": {
+          "type": "integer",
+          "description": "Tanpura pluck speed percentage (50-160)."
+        },
+        "tanpuraTone": {
+          "type": "integer",
+          "description": "Tanpura lowpass cutoff frequency in Hz (400-3200)."
+        },
+        "practiceSeconds": {
+          "type": "integer",
+          "description": "Cumulative real practice seconds across all Riyaz activities."
+        },
+        "gameScore": {
+          "type": "integer",
+          "description": "Total Sur Sensor Game score."
+        },
+        "gameStreak": {
+          "type": "integer",
+          "description": "Current Sur Sensor Game hit streak."
+        },
+        "gameAttemptsCount": {
+          "type": "integer",
+          "description": "Total Sur Sensor Game attempts."
+        },
+        "gameHitsCount": {
+          "type": "integer",
+          "description": "Total Sur Sensor Game perfect hits."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "contact",
+        "avatarUrl",
+        "defaultScale",
+        "defaultBpm",
+        "tanpuraStyle",
+        "tanpuraVolume",
+        "tanpuraSpeed",
+        "tanpuraTone",
+        "practiceSeconds",
+        "gameScore",
+        "gameStreak",
+        "gameAttemptsCount",
+        "gameHitsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeHistoryEntry": {
+      "title": "PracticeHistoryEntry",
+      "description": "Single logged practice session inside a user's practiceHistory subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who owns this session entry.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable session title (e.g. Raag Yaman • Listened).",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "result": {
+          "type": "string",
+          "description": "Session outcome or formatted duration.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "whenLabel": {
+          "type": "string",
+          "description": "Readable local timestamp label shown in the UI.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "positive": {
+          "type": "boolean",
+          "description": "Whether the session outcome was positive."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "result", "whenLabel", "positive", "createdAt"]
+    },
+    "GameAttemptEntry": {
+      "title": "GameAttemptEntry",
+      "description": "Single Sur Sensor Game pitch-matching attempt inside a user's gameAttempts subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who owns this game attempt.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Readable time/date label for the attempt.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "swara": {
+          "type": "string",
+          "description": "Target Swara label for the attempt.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "result": {
+          "type": "string",
+          "description": "Outcome label (e.g., Perfect or Try Again).",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "score": {
+          "type": "string",
+          "description": "Score delta display string (e.g., +20 or +0).",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "perfect": {
+          "type": "boolean",
+          "description": "Whether the pitch attempt hit the target Swara."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["ownerId", "dateLabel", "swara", "result", "score", "perfect", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private profile containing musician name, contact PII, practice total seconds, Sur Game summary counters, and audio preferences."
+    },
+    "/users/{userId}/practiceHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/PracticeHistoryEntry" },
+      "description": "Owner-only subcollection of timestamped Riyaz session entries."
+    },
+    "/users/{userId}/gameAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/GameAttemptEntry" },
+      "description": "Owner-only subcollection of Sur Sensor Game pitch attempts."
+    }
+  }
+}

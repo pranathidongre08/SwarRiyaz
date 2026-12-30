@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — SwarRiyaz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="363129168239efcc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'accent-gold': '#B45309',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#884F3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFB59F',
+        'light-on-secondary-container': '#7A4433',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#512315',
+        'dark-secondary-container': '#6F3B2B',
+        'dark-on-secondary-container': '#EFA792',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#342724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-screen flex flex-col pb-24">
+
+  <!-- Top App Bar with 3-Dot Menu -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-sm">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">music_note</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-on-surface leading-tight">SwarRiyaz</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant">स्वररियाज़ • Riyaz Studio</span>
+        </div>
+      </div>
+
+      <div class="relative">
+        <button id="menu-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="top-overflow-menu" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">more_vert</span>
+        </button>
+
+        <div id="top-overflow-menu" hidden role="menu" class="absolute right-0 mt-gutter-xs w-64 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm z-40">
+          <a href="../login-profile/LoginProfile.html#profile-step" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">person</span>
+            <div class="flex flex-col">
+              <span class="font-body text-body-md">Profile</span>
+              <span id="menu-user-name" class="font-body text-label-sm text-light-on-surface-variant">Aarav Deshmukh</span>
+            </div>
+          </a>
+          <div role="menuitem" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-lg text-light-on-surface">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">schedule</span>
+              <span class="font-body text-body-md">Total Practice Minutes</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">148m</span>
+          </div>
+          <button id="open-history-btn" type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">history</span>
+            <span class="font-body text-body-md">History</span>
+          </button>
+          <button id="open-settings-btn" type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">tune</span>
+            <span class="font-body text-body-md">Settings</span>
+          </button>
+          <div class="my-gutter-xs border-t border-light-outline-variant"></div>
+          <a href="../login-profile/LoginProfile.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg hover:bg-light-error-container text-light-error">
+            <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+            <span class="font-body text-body-md">Logout</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-md mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Greeting & Practice Summary -->
+    <section class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span class="font-body text-label-sm text-light-on-surface-variant">नमस्ते • Morning Riyaz</span>
+          <h1 id="home-greeting" class="font-headline text-headline-lg-mobile text-light-on-surface">Aarav Deshmukh</h1>
+        </div>
+        <div class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">schedule</span>
+          <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">148 min</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Main Section Cards -->
+    <section aria-label="Practice Sections" class="grid grid-cols-1 gap-gutter-md">
+
+      <!-- Card 1: Tanpura, Tabla & Piano (Riyaz Tools) -->
+      <a href="../riyaz-tools/RiyazTools.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary">01 • तानपूरा, तबला व पियानो</span>
+            <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Tanpura, Tabla &amp; Piano</h2>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">graphic_eq</span>
+          </div>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Riyaz Tools • 20-scale drone, 7 classical Taals with bols, and 2-octave sustained reference piano.
+        </p>
+      </a>
+
+      <!-- Card 2: Swara Trainer -->
+      <a href="../swara-trainer/SwaraTrainer.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary">02 • स्वर अभ्यास</span>
+            <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Swara Trainer</h2>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-light-surface-container-highest text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mic</span>
+          </div>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Practice all 12 Swaras (सा to नि) with live mic pitch detection and exact cents accuracy.
+        </p>
+      </a>
+
+      <!-- Card 3: Raag Library -->
+      <a href="../raag-library/RaagLibrary.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary">03 • राग संग्रह</span>
+            <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Raag Library</h2>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-light-surface-container-highest text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">library_music</span>
+          </div>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          100+ Raags with Arohan, Avrohan, Chalan, Vaadi-Samvaadi, and guided Tanpura playback.
+        </p>
+      </a>
+
+      <!-- Card 4: Sur Sensor / Game -->
+      <a href="../sur-sensor-game/SurSensorGame.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary">04 • सुर संवेदक व खेल</span>
+            <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Sur Sensor &amp; Game</h2>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-light-surface-container-highest text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_esports</span>
+          </div>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Always-on live Swara detector and pitch-matching game with streak and accuracy tracking.
+        </p>
+      </a>
+
+    </section>
+
+    <!-- Quick Drawer / Panel for History or Settings from 3-dot menu -->
+    <section id="quick-info-panel" hidden class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h3 id="quick-info-title" class="font-headline text-headline-md text-light-on-surface">Practice History</h3>
+        <button id="close-info-btn" type="button" aria-label="Close panel" class="w-10 h-10 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="quick-info-body" class="flex flex-col gap-gutter-sm"></div>
+    </section>
+
+  </main>
+
+  <!-- Persistent Bottom Tanpura Drone Transport Strip -->
+  <aside aria-label="Tanpura Background Drone" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mini-tanpura-toggle" type="button" aria-label="Play or pause Tanpura drone" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:bg-light-primary-container transition-colors duration-state-change">
+          <span id="mini-tanpura-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <span class="font-body text-label-lg text-light-on-surface">Tanpura • तानपूरा</span>
+          <span id="mini-tanpura-status" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">C#3 • Pa-Sa-Sa-Sa • Ready</span>
+        </div>
+      </div>
+      <a href="../riyaz-tools/RiyazTools.html" class="min-h-[40px] px-gutter-md rounded-full bg-light-surface-container-high text-light-on-surface inline-flex items-center justify-center font-body text-label-lg hover:bg-light-surface-container-highest transition-colors duration-state-change">
+        Controls
+      </a>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      try {
+        const savedName = localStorage.getItem('swar_user_name');
+        if (savedName) {
+          document.getElementById('home-greeting').textContent = savedName;
+          document.getElementById('menu-user-name').textContent = savedName;
+        }
+      } catch (e) {}
+
+      const menuBtn = document.getElementById('menu-toggle-btn');
+      const menu = document.getElementById('top-overflow-menu');
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        menu.hidden = expanded;
+      });
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) {
+          menu.hidden = true;
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      const infoPanel = document.getElementById('quick-info-panel');
+      const infoTitle = document.getElementById('quick-info-title');
+      const infoBody = document.getElementById('quick-info-body');
+
+      document.getElementById('open-history-btn').addEventListener('click', () => {
+        menu.hidden = true;
+        menuBtn.setAttribute('aria-expanded', 'false');
+        infoTitle.textContent = 'Practice History';
+        infoBody.innerHTML = `
+          <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+            <span class="font-body text-body-md text-light-on-surface">Raag Yaman • Arohan</span>
+            <span class="font-mono text-mono-sm text-success tabular-nums">94% • Today</span>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+            <span class="font-body text-body-md text-light-on-surface">ग • Ga (Sur Game)</span>
+            <span class="font-mono text-mono-sm text-success tabular-nums">Perfect • Yesterday</span>
+          </div>
+        `;
+        infoPanel.hidden = false;
+      });
+
+      document.getElementById('open-settings-btn').addEventListener('click', () => {
+        menu.hidden = true;
+        menuBtn.setAttribute('aria-expanded', 'false');
+        infoTitle.textContent = 'User Settings';
+        infoBody.innerHTML = `
+          <div class="flex items-center justify-between py-gutter-xs">
+            <span class="font-body text-body-md text-light-on-surface">Default Scale</span>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">C#3 (138.6 Hz)</span>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs">
+            <span class="font-body text-body-md text-light-on-surface">Default Tabla BPM</span>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">96 BPM</span>
+          </div>
+        `;
+        infoPanel.hidden = false;
+      });
+
+      document.getElementById('close-info-btn').addEventListener('click', () => {
+        infoPanel.hidden = true;
+      });
+
+      // Quick Web Audio Tanpura Drone on Home
+      let audioCtx = null;
+      let droneRunning = false;
+      let droneTimer = null;
+      const toggleBtn = document.getElementById('mini-tanpura-toggle');
+      const iconEl = document.getElementById('mini-tanpura-icon');
+      const statusEl = document.getElementById('mini-tanpura-status');
+
+      function pluckTanpuraString(freq) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2.002, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.exponentialRampToValueAtTime(320, now + 3.2);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 3.4);
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 3.5);
+        osc2.stop(now + 3.5);
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        droneRunning = !droneRunning;
+        iconEl.textContent = droneRunning ? 'pause' : 'play_arrow';
+        statusEl.textContent = droneRunning ? 'C#3 • Pa-Sa-Sa-Sa • Playing' : 'C#3 • Pa-Sa-Sa-Sa • Paused';
+        if (droneRunning) {
+          const sa = 138.59;
+          const seq = [sa * 1.5, sa * 2, sa * 2, sa];
+          let idx = 0;
+          pluckTanpuraString(seq[idx++ % 4]);
+          droneTimer = setInterval(() => {
+            if (droneRunning) pluckTanpuraString(seq[idx++ % 4]);
+          }, 950);
+        } else {
+          clearInterval(droneTimer);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

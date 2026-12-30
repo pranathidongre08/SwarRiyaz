@@ -1,0 +1,188 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidScale(val) {
+      return val is string && val.size() >= 2 && val.size() <= 4 && val in [
+        'A2', 'A#2', 'B2', 'C3', 'C#3', 'D3', 'D#3', 'E3', 'F3', 'F#3',
+        'G3', 'G#3', 'A3', 'A#3', 'B3', 'C4', 'C#4', 'D4', 'D#4', 'E4'
+      ];
+    }
+
+    function isValidAvatarUrl(val) {
+      return val is string && val.size() <= 500 && (val == '' || val.matches('^https://[^\\s]+$'));
+    }
+
+    function isValidIntRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return (
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.email is string && data.email.size() <= 160 &&
+        data.contact is string && data.contact.size() <= 120 &&
+        isValidAvatarUrl(data.avatarUrl) &&
+        isValidScale(data.defaultScale) &&
+        isValidIntRange(data.defaultBpm, 40, 200) &&
+        data.tanpuraStyle is string && data.tanpuraStyle in ['Pa', 'Ma'] &&
+        isValidIntRange(data.tanpuraVolume, 0, 100) &&
+        isValidIntRange(data.tanpuraSpeed, 50, 160) &&
+        isValidIntRange(data.tanpuraTone, 400, 3200) &&
+        isValidIntRange(data.practiceSeconds, 0, 100000000) &&
+        isValidIntRange(data.gameScore, 0, 10000000) &&
+        isValidIntRange(data.gameStreak, 0, 100000) &&
+        isValidIntRange(data.gameAttemptsCount, 0, 10000000) &&
+        isValidIntRange(data.gameHitsCount, 0, 10000000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp
+      );
+    }
+
+    function hasExactUserProfileKeys(data) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'email', 'contact', 'avatarUrl',
+        'defaultScale', 'defaultBpm', 'tanpuraStyle', 'tanpuraVolume',
+        'tanpuraSpeed', 'tanpuraTone', 'practiceSeconds', 'gameScore',
+        'gameStreak', 'gameAttemptsCount', 'gameHitsCount',
+        'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'uid', 'displayName', 'email', 'contact', 'avatarUrl',
+        'defaultScale', 'defaultBpm', 'tanpuraStyle', 'tanpuraVolume',
+        'tanpuraSpeed', 'tanpuraTone', 'practiceSeconds', 'gameScore',
+        'gameStreak', 'gameAttemptsCount', 'gameHitsCount',
+        'createdAt', 'updatedAt'
+      ]);
+    }
+
+    function isValidPracticeHistoryEntry(data, userId) {
+      return (
+        data.keys().hasAll(['ownerId', 'title', 'result', 'whenLabel', 'positive', 'createdAt']) &&
+        data.keys().hasOnly(['ownerId', 'title', 'result', 'whenLabel', 'positive', 'createdAt']) &&
+        data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.result is string && data.result.size() >= 1 && data.result.size() <= 40 &&
+        data.whenLabel is string && data.whenLabel.size() >= 1 && data.whenLabel.size() <= 60 &&
+        data.positive is bool &&
+        data.createdAt is timestamp
+      );
+    }
+
+    function isValidGameAttemptEntry(data, userId) {
+      return (
+        data.keys().hasAll(['ownerId', 'dateLabel', 'swara', 'result', 'score', 'perfect', 'createdAt']) &&
+        data.keys().hasOnly(['ownerId', 'dateLabel', 'swara', 'result', 'score', 'perfect', 'createdAt']) &&
+        data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId) &&
+        data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 60 &&
+        data.swara is string && data.swara.size() >= 1 && data.swara.size() <= 40 &&
+        data.result is string && data.result.size() >= 1 && data.result.size() <= 40 &&
+        data.score is string && data.score.size() >= 1 && data.score.size() <= 20 &&
+        data.perfect is bool &&
+        data.createdAt is timestamp
+      );
+    }
+
+    // --- /users/{userId} (Strict PII Isolation, Owner-Only) ---
+    match /users/{userId} {
+      allow get: if isVerifiedOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        hasExactUserProfileKeys(incoming()) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        hasExactUserProfileKeys(incoming()) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action: Update Profile Info
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'email', 'contact', 'avatarUrl', 'updatedAt'
+          ]) ||
+          // Action: Update Audio Preferences
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'defaultScale', 'defaultBpm', 'tanpuraStyle', 'tanpuraVolume',
+            'tanpuraSpeed', 'tanpuraTone', 'updatedAt'
+          ]) ||
+          // Action: Sync Practice Duration
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'practiceSeconds', 'updatedAt'
+          ]) ||
+          // Action: Record Sur Game Stats
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'gameScore', 'gameStreak', 'gameAttemptsCount', 'gameHitsCount', 'updatedAt'
+          ])
+        );
+
+      allow delete: if false;
+
+      // --- /users/{userId}/practiceHistory/{entryId} ---
+      match /practiceHistory/{entryId} {
+        allow get: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(entryId);
+        allow list: if isVerifiedOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(entryId) &&
+          isValidPracticeHistoryEntry(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(entryId);
+      }
+
+      // --- /users/{userId}/gameAttempts/{attemptId} ---
+      match /gameAttempts/{attemptId} {
+        allow get: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(attemptId);
+        allow list: if isVerifiedOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(attemptId) &&
+          isValidGameAttemptEntry(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) && isValidId(userId) && isValidId(attemptId);
+      }
+    }
+  }
+}

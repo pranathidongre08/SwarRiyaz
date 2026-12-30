@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Profile — SwarRiyaz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="363129168239efcc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'accent-gold': '#B45309',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#884F3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFB59F',
+        'light-on-secondary-container': '#7A4433',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#512315',
+        'dark-secondary-container': '#6F3B2B',
+        'dark-on-secondary-container': '#EFA792',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#342724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-screen flex flex-col">
+
+  <!-- Top App Bar with 3-Dot Menu -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-sm">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">music_note</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-on-surface leading-tight">SwarRiyaz</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant">स्वररियाज़ • Classical Practice</span>
+        </div>
+      </div>
+
+      <div class="relative">
+        <button id="menu-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="top-overflow-menu" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">more_vert</span>
+        </button>
+
+        <div id="top-overflow-menu" hidden role="menu" class="absolute right-0 mt-gutter-xs w-64 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm z-40">
+          <a href="#profile-step" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">person</span>
+            <span class="font-body text-body-md">Profile</span>
+          </a>
+          <div role="menuitem" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-lg text-light-on-surface">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">schedule</span>
+              <span class="font-body text-body-md">Total Practice</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">148 min</span>
+          </div>
+          <a href="../home/Home.html#history" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">history</span>
+            <span class="font-body text-body-md">History</span>
+          </a>
+          <a href="../home/Home.html#settings" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">tune</span>
+            <span class="font-body text-body-md">Settings</span>
+          </a>
+          <div class="my-gutter-xs border-t border-light-outline-variant"></div>
+          <button id="menu-logout-btn" type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg hover:bg-light-error-container text-light-error">
+            <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+            <span class="font-body text-body-md">Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-md mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Welcome Hero -->
+    <section class="flex flex-col gap-gutter-xs">
+      <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance">
+        Begin your daily riyaz
+      </h1>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        Sign in with your mobile number or email to save your shruti scale, practice minutes, and raag history.
+      </p>
+    </section>
+
+    <!-- Step 1: Login / Signup Card -->
+    <section id="auth-step" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Segmented Login Method Tabs -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Login method" class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-surface-container-high border border-light-outline-variant">
+          <button role="tab" id="tab-otp" aria-selected="true" aria-controls="panel-otp" tabindex="0" class="min-h-[44px] px-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Mobile OTP</span>
+          </button>
+          <button role="tab" id="tab-email" aria-selected="false" aria-controls="panel-email" tabindex="-1" class="min-h-[44px] px-gutter-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Email ID</span>
+          </button>
+        </div>
+
+        <!-- Mobile OTP Panel -->
+        <div role="tabpanel" id="panel-otp" aria-labelledby="tab-otp" tabindex="0" class="pt-gutter-md flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Mobile Number</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant" aria-hidden="true">call</span>
+              <input id="mobile-input" type="tel" inputmode="numeric" value="+91 98204 51120" placeholder="+91 98204 51120" class="w-full min-h-[48px] pl-11 pr-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 font-mono text-body-lg tabular-nums">
+            </div>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">We will send a 4-digit verification code</span>
+          </label>
+
+          <div id="otp-verify-box" class="flex flex-col gap-gutter-sm">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Enter 4-Digit OTP</span>
+              <input id="otp-input" type="text" inputmode="numeric" maxlength="4" value="4829" placeholder="4-digit code" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline text-light-on-surface font-mono text-mono-lg tracking-widest text-center tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </label>
+          </div>
+
+          <button id="otp-continue-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[52px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Verify OTP &amp; Continue</span>
+          </button>
+        </div>
+
+        <!-- Email + Password Panel -->
+        <div role="tabpanel" id="panel-email" aria-labelledby="tab-email" tabindex="0" hidden class="pt-gutter-md flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Email ID</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant" aria-hidden="true">mail</span>
+              <input id="email-input" type="email" inputmode="email" placeholder="aarav@swarriyaz.in" class="w-full min-h-[48px] pl-11 pr-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 font-body text-body-lg">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant" aria-hidden="true">lock</span>
+              <input id="password-input" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full min-h-[48px] pl-11 pr-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 font-body text-body-lg">
+            </div>
+          </label>
+
+          <button id="email-continue-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[52px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Sign In / Sign Up</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Ask for Name & User Profile Card -->
+    <section id="profile-step" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Your Musician Profile</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Step 2 after login • Personalize your riyaz space</p>
+        </div>
+      </div>
+
+      <!-- Profile Photo + Contact Summary -->
+      <div class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="w-16 h-16 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+          <span id="profile-initials" class="font-headline text-headline-md">AD</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <span id="profile-preview-name" class="font-body text-title-md text-light-on-surface">Aarav Deshmukh</span>
+          <span id="profile-preview-contact" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+91 98204 51120</span>
+          <label class="inline-flex items-center gap-gutter-xs text-light-primary cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">photo_camera</span>
+            <span class="font-body text-label-sm">Choose Profile Photo</span>
+            <input id="photo-upload" type="file" accept="image/*" class="sr-only">
+          </label>
+        </div>
+      </div>
+
+      <!-- Ask for Name -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">What should we call you?</span>
+        <input id="profile-name-input" type="text" value="Aarav Deshmukh" placeholder="Enter your name" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 font-body text-body-lg">
+      </label>
+
+      <a href="../home/Home.html" id="save-profile-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Save Profile &amp; Start Riyaz</span>
+      </a>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const tabOtp = document.getElementById('tab-otp');
+      const tabEmail = document.getElementById('tab-email');
+      const panelOtp = document.getElementById('panel-otp');
+      const panelEmail = document.getElementById('panel-email');
+
+      function switchAuthTab(mode) {
+        const isOtp = mode === 'otp';
+        tabOtp.setAttribute('aria-selected', String(isOtp));
+        tabEmail.setAttribute('aria-selected', String(!isOtp));
+        tabOtp.className = isOtp
+          ? 'min-h-[44px] px-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change'
+          : 'min-h-[44px] px-gutter-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        tabEmail.className = !isOtp
+          ? 'min-h-[44px] px-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change'
+          : 'min-h-[44px] px-gutter-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        panelOtp.hidden = !isOtp;
+        panelEmail.hidden = isOtp;
+      }
+
+      tabOtp.addEventListener('click', () => switchAuthTab('otp'));
+      tabEmail.addEventListener('click', () => switchAuthTab('email'));
+
+      const menuBtn = document.getElementById('menu-toggle-btn');
+      const menu = document.getElementById('top-overflow-menu');
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        menu.hidden = expanded;
+      });
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) {
+          menu.hidden = true;
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      const nameInput = document.getElementById('profile-name-input');
+      const previewName = document.getElementById('profile-preview-name');
+      const initials = document.getElementById('profile-initials');
+      const mobileInput = document.getElementById('mobile-input');
+      const emailInput = document.getElementById('email-input');
+      const previewContact = document.getElementById('profile-preview-contact');
+
+      nameInput.addEventListener('input', () => {
+        const val = nameInput.value.trim() || 'Musician';
+        previewName.textContent = val;
+        const parts = val.split(/\s+/);
+        initials.textContent = parts.slice(0, 2).map(p => p[0] ? p[0].toUpperCase() : '').join('') || 'SR';
+        try { localStorage.setItem('swar_user_name', val); } catch (e) {}
+      });
+
+      document.getElementById('otp-continue-btn').addEventListener('click', () => {
+        previewContact.textContent = mobileInput.value.trim() || '+91 98204 51120';
+        try { localStorage.setItem('swar_user_contact', previewContact.textContent); } catch (e) {}
+        document.getElementById('profile-step').scrollIntoView({ behavior: 'smooth' });
+        nameInput.focus();
+      });
+
+      document.getElementById('email-continue-btn').addEventListener('click', () => {
+        previewContact.textContent = emailInput.value.trim() || 'aarav@swarriyaz.in';
+        try { localStorage.setItem('swar_user_contact', previewContact.textContent); } catch (e) {}
+        document.getElementById('profile-step').scrollIntoView({ behavior: 'smooth' });
+        nameInput.focus();
+      });
+    })();
+  </script>
+
+
+</body></html>

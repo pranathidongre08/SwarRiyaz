@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swara Trainer — SwarRiyaz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="363129168239efcc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'accent-gold': '#B45309',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#884F3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFB59F',
+        'light-on-secondary-container': '#7A4433',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#512315',
+        'dark-secondary-container': '#6F3B2B',
+        'dark-on-secondary-container': '#EFA792',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#342724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-screen flex flex-col pb-gutter-xl">
+
+  <!-- Contextual Header -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-sm">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home/Home.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-title-lg text-light-on-surface leading-tight">Swara Trainer</h1>
+          <span class="font-body text-label-sm text-light-on-surface-variant">स्वर अभ्यास • 12 Swaras</span>
+        </div>
+      </div>
+
+      <a href="../home/Home.html" aria-label="Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-md mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+
+    <!-- Scale / Shruti Selector -->
+    <section class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span class="font-body text-label-lg text-light-on-surface">Scale / Shruti</span>
+        <span class="font-body text-label-sm text-light-on-surface-variant">Select your base Sa</span>
+      </div>
+      <select id="trainer-scale" aria-label="Select Shruti Scale" class="min-h-[44px] rounded-lg bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-mono text-body-md px-gutter-sm">
+        <option value="A2">A2 (110.0 Hz)</option>
+        <option value="A#2">A#2 (116.5 Hz)</option>
+        <option value="B2">B2 (123.5 Hz)</option>
+        <option value="C3">C3 (130.8 Hz)</option>
+        <option value="C#3" selected>C#3 (138.6 Hz)</option>
+        <option value="D3">D3 (146.8 Hz)</option>
+        <option value="D#3">D#3 (155.6 Hz)</option>
+        <option value="E3">E3 (164.8 Hz)</option>
+        <option value="F3">F3 (174.6 Hz)</option>
+        <option value="F#3">F#3 (185.0 Hz)</option>
+        <option value="G3">G3 (196.0 Hz)</option>
+        <option value="G#3">G#3 (207.7 Hz)</option>
+        <option value="A3">A3 (220.0 Hz)</option>
+        <option value="A#3">A#3 (233.1 Hz)</option>
+        <option value="B3">B3 (246.9 Hz)</option>
+        <option value="C4">C4 (261.6 Hz)</option>
+        <option value="C#4">C#4 (277.2 Hz)</option>
+        <option value="D4">D4 (293.7 Hz)</option>
+        <option value="D#4">D#4 (311.1 Hz)</option>
+        <option value="E4">E4 (329.6 Hz)</option>
+      </select>
+    </section>
+
+    <!-- Selected Swara & Live Mic Pitch Feedback Card -->
+    <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Selected Swara</span>
+          <div id="selected-swara-title" class="font-headline text-headline-lg-mobile text-light-on-surface">सा • Sa</div>
+          <span id="selected-swara-freq" class="font-mono text-mono-sm text-light-primary tabular-nums">138.59 Hz</span>
+        </div>
+        <button id="play-swara-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-high text-light-on-surface hover:bg-light-surface-container-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+          <span class="font-body text-label-lg">Play</span>
+        </button>
+      </div>
+
+      <!-- Pitch Accuracy Banner -->
+      <div id="pitch-status-box" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="pitch-verdict" class="font-body text-title-md text-light-on-surface">Tap Mic to sing</span>
+          <span id="pitch-cents" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0 ¢ • Waiting for voice</span>
+        </div>
+        <span id="pitch-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-mono text-mono-sm tabular-nums">-- Hz</span>
+      </div>
+
+      <!-- Mic Activate Button -->
+      <button id="mic-toggle-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+        <span id="mic-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">mic</span>
+        <span id="mic-label" class="font-body text-label-lg">Activate Mic &amp; Listen</span>
+      </button>
+    </section>
+
+    <!-- 12 Swaras Grid -->
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface">All 12 Swaras</h2>
+      <div id="swara-grid" class="grid grid-cols-3 gap-gutter-sm"></div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const SCALE_FREQS = {
+        'A2': 110.00, 'A#2': 116.54, 'B2': 123.47, 'C3': 130.81, 'C#3': 138.59,
+        'D3': 146.83, 'D#3': 155.56, 'E3': 164.81, 'F3': 174.61, 'F#3': 185.00,
+        'G3': 196.00, 'G#3': 207.65, 'A3': 220.00, 'A#3': 233.08, 'B3': 246.94,
+        'C4': 261.63, 'C#4': 277.18, 'D4': 293.66, 'D#4': 311.13, 'E4': 329.63
+      };
+
+      const SWARAS = [
+        { dev: 'सा', eng: 'Sa', semi: 0 },
+        { dev: 'रे॒', eng: 'Komal Re', semi: 1 },
+        { dev: 'रे', eng: 'Re', semi: 2 },
+        { dev: 'ग॒', eng: 'Komal Ga', semi: 3 },
+        { dev: 'ग', eng: 'Ga', semi: 4 },
+        { dev: 'म', eng: 'Ma', semi: 5 },
+        { dev: 'म तीव्र', eng: 'Tivra Ma', semi: 6 },
+        { dev: 'प', eng: 'Pa', semi: 7 },
+        { dev: 'ध॒', eng: 'Komal Dha', semi: 8 },
+        { dev: 'ध', eng: 'Dha', semi: 9 },
+        { dev: 'नि॒', eng: 'Komal Ni', semi: 10 },
+        { dev: 'नि', eng: 'Ni', semi: 11 }
+      ];
+
+      let selectedSemi = 0;
+      let audioCtx = null;
+      let micActive = false;
+      let analyser = null;
+      let micStream = null;
+      let rafId = null;
+
+      const scaleEl = document.getElementById('trainer-scale');
+      const gridEl = document.getElementById('swara-grid');
+
+      function getTargetFreq(semi) {
+        const base = SCALE_FREQS[scaleEl.value] || 138.59;
+        return base * Math.pow(2, semi / 12);
+      }
+
+      function playSwaraTone(freq) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1600, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+        osc.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc2.start(now);
+        osc.stop(now + 1.45);
+        osc2.stop(now + 1.45);
+      }
+
+      function renderSwaraGrid() {
+        gridEl.innerHTML = '';
+        SWARAS.forEach((s) => {
+          const active = s.semi === selectedSemi;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'min-h-[68px] p-gutter-sm rounded-xl bg-light-primary text-light-on-primary flex flex-col items-center justify-center gap-gutter-xs transition-colors duration-state-change'
+            : 'min-h-[68px] p-gutter-sm rounded-xl bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs transition-colors duration-state-change';
+          btn.innerHTML = `
+            <span class="font-headline text-title-lg">${s.dev}</span>
+            <span class="font-body text-label-sm">${s.eng}</span>
+          `;
+          btn.addEventListener('click', () => {
+            selectedSemi = s.semi;
+            const freq = getTargetFreq(s.semi);
+            document.getElementById('selected-swara-title').textContent = `${s.dev} • ${s.eng}`;
+            document.getElementById('selected-swara-freq').textContent = `${freq.toFixed(2)} Hz`;
+            renderSwaraGrid();
+            playSwaraTone(freq);
+          });
+          gridEl.appendChild(btn);
+        });
+      }
+
+      scaleEl.addEventListener('change', () => {
+        const s = SWARAS[selectedSemi];
+        const freq = getTargetFreq(selectedSemi);
+        document.getElementById('selected-swara-freq').textContent = `${freq.toFixed(2)} Hz`;
+        document.getElementById('selected-swara-title').textContent = `${s.dev} • ${s.eng}`;
+      });
+
+      document.getElementById('play-swara-btn').addEventListener('click', () => {
+        playSwaraTone(getTargetFreq(selectedSemi));
+      });
+
+      function autoCorrelate(buf, sampleRate) {
+        let size = buf.length;
+        let rms = 0;
+        for (let i = 0; i < size; i++) rms += buf[i] * buf[i];
+        rms = Math.sqrt(rms / size);
+        if (rms < 0.015) return -1;
+
+        let r1 = 0, r2 = size - 1, thres = 0.2;
+        for (let i = 0; i < size / 2; i++) if (Math.abs(buf[i]) < thres) { r1 = i; break; }
+        for (let i = 1; i < size / 2; i++) if (Math.abs(buf[size - i]) < thres) { r2 = size - i; break; }
+        buf = buf.slice(r1, r2);
+        size = buf.length;
+        const c = new Array(size).fill(0);
+        for (let i = 0; i < size; i++) {
+          for (let j = 0; j < size - i; j++) c[i] = c[i] + buf[j] * buf[j + i];
+        }
+        let d = 0;
+        while (c[d] > c[d + 1]) d++;
+        let maxval = -1, maxpos = -1;
+        for (let i = d; i < size; i++) {
+          if (c[i] > maxval) { maxval = c[i]; maxpos = i; }
+        }
+        return sampleRate / maxpos;
+      }
+
+      function updatePitchUI(detectedFreq) {
+        const box = document.getElementById('pitch-status-box');
+        const verdict = document.getElementById('pitch-verdict');
+        const centsEl = document.getElementById('pitch-cents');
+        const badge = document.getElementById('pitch-badge');
+        const target = getTargetFreq(selectedSemi);
+
+        if (detectedFreq <= 0) return;
+
+        // Normalize octave
+        let f = detectedFreq;
+        while (f < target * 0.707) f *= 2;
+        while (f > target * 1.414) f /= 2;
+
+        const cents = Math.round(1200 * Math.log2(f / target));
+        badge.textContent = `${detectedFreq.toFixed(1)} Hz`;
+
+        if (Math.abs(cents) <= 15) {
+          box.className = 'rounded-lg bg-success-container border border-success p-gutter-md flex items-center justify-between gap-gutter-sm';
+          verdict.className = 'font-body text-title-md text-on-success-container';
+          verdict.textContent = 'Perfect!';
+          centsEl.className = 'font-mono text-mono-sm text-on-success-container tabular-nums';
+          centsEl.textContent = `${cents >= 0 ? '+' : ''}${cents} ¢ • In Tune`;
+        } else {
+          box.className = 'rounded-lg bg-light-error-container border border-light-error p-gutter-md flex items-center justify-between gap-gutter-sm';
+          verdict.className = 'font-body text-title-md text-light-on-error-container';
+          verdict.textContent = cents < 0 ? 'Slightly Flat (Low)' : 'Slightly Sharp (High)';
+          centsEl.className = 'font-mono text-mono-sm text-light-on-error-container tabular-nums';
+          centsEl.textContent = `${cents >= 0 ? '+' : ''}${cents} ¢ difference`;
+        }
+      }
+
+      function listenLoop() {
+        if (!micActive || !analyser) return;
+        const buf = new Float32Array(analyser.fftSize);
+        analyser.getFloatTimeDomainData(buf);
+        const freq = autoCorrelate(buf, audioCtx.sampleRate);
+        if (freq > 60 && freq < 1100) updatePitchUI(freq);
+        rafId = requestAnimationFrame(listenLoop);
+      }
+
+      document.getElementById('mic-toggle-btn').addEventListener('click', async () => {
+        const micLabel = document.getElementById('mic-label');
+        const micIcon = document.getElementById('mic-icon');
+        if (micActive) {
+          micActive = false;
+          cancelAnimationFrame(rafId);
+          if (micStream) micStream.getTracks().forEach(t => t.stop());
+          micLabel.textContent = 'Activate Mic & Listen';
+          micIcon.textContent = 'mic';
+          return;
+        }
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const src = audioCtx.createMediaStreamSource(micStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 2048;
+          src.connect(analyser);
+          micActive = true;
+          micLabel.textContent = 'Listening... Tap to Stop';
+          micIcon.textContent = 'mic_off';
+          listenLoop();
+        } catch (err) {
+          document.getElementById('pitch-verdict').textContent = 'Microphone permission needed';
+          document.getElementById('pitch-cents').textContent = 'Allow mic access in browser to detect pitch';
+        }
+      });
+
+      renderSwaraGrid();
+    })();
+  </script>
+
+
+</body></html>

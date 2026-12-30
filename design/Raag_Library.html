@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raag Library — SwarRiyaz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="363129168239efcc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'accent-gold': '#B45309',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#884F3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFB59F',
+        'light-on-secondary-container': '#7A4433',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#512315',
+        'dark-secondary-container': '#6F3B2B',
+        'dark-on-secondary-container': '#EFA792',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#342724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-screen flex flex-col pb-gutter-xl">
+
+  <!-- Contextual Header -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-sm">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a id="raag-home-back-link" href="../home/Home.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        </a>
+        <button id="raag-back-btn" type="button" hidden aria-label="Back to Raag List" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="flex flex-col">
+          <h1 id="header-title" class="font-headline text-title-lg text-light-on-surface leading-tight">Raag Library</h1>
+          <span id="header-sub" class="font-body text-label-sm text-light-on-surface-variant">राग संग्रह • 100 Classical Raags</span>
+        </div>
+      </div>
+
+      <a href="../home/Home.html" aria-label="Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-md mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+
+    <!-- LIST VIEW -->
+    <section id="raag-list-view" class="flex flex-col gap-gutter-md">
+      <!-- Search Bar -->
+      <label class="relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant" aria-hidden="true">search</span>
+        <input id="raag-search" type="search" placeholder="Search 100 Raags (e.g., Yaman, Bhairav)..." class="w-full min-h-[48px] pl-11 pr-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 font-body text-body-md">
+      </label>
+
+      <div class="flex items-center justify-between">
+        <span id="raag-count-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">100 Raags</span>
+        <span class="font-body text-label-sm text-light-primary">Tap any Raag for Arohan &amp; Practice</span>
+      </div>
+
+      <div id="raag-list" class="grid grid-cols-1 gap-gutter-sm"></div>
+    </section>
+
+    <!-- DETAIL VIEW -->
+    <section id="raag-detail-view" hidden class="flex flex-col gap-gutter-md">
+      <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="detail-pradhan" class="font-body text-label-sm text-light-primary">Pa-Pradhan</span>
+            <h2 id="detail-name" class="font-headline text-headline-lg-mobile text-light-on-surface">Yaman</h2>
+          </div>
+          <span id="detail-time" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-body text-label-sm text-light-on-surface-variant">Evening (6–9 PM)</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-lg bg-light-surface-container-low">
+            <span class="font-body text-label-sm text-light-on-surface-variant block">Vaadi (वादी)</span>
+            <span id="detail-vaadi" class="font-body text-title-md text-light-on-surface">ग • Ga</span>
+          </div>
+          <div class="p-gutter-sm rounded-lg bg-light-surface-container-low">
+            <span class="font-body text-label-sm text-light-on-surface-variant block">Samvaadi (संवादी)</span>
+            <span id="detail-samvaadi" class="font-body text-title-md text-light-on-surface">नि • Ni</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <span class="font-body text-label-sm text-light-on-surface-variant block mb-gutter-xs">Arohan (आरोहण)</span>
+            <p id="detail-arohan" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+          <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <span class="font-body text-label-sm text-light-on-surface-variant block mb-gutter-xs">Avrohan (अवरोहण)</span>
+            <p id="detail-avrohan" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+          <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <span class="font-body text-label-sm text-light-on-surface-variant block mb-gutter-xs">Chalan / Pakad (चलन)</span>
+            <p id="detail-chalan" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+        </div>
+
+        <!-- Playback & Mic Practice Actions -->
+        <div class="flex flex-col gap-gutter-sm">
+          <button id="play-raag-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+            <span id="play-raag-label" class="font-body text-label-lg">Play Arohan → Avrohan → Chalan</span>
+          </button>
+
+          <button id="practice-raag-mic-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] rounded-full bg-light-surface-container-high text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+            <span id="practice-raag-label" class="font-body text-label-lg">Mic Practice (Check Notes)</span>
+          </button>
+        </div>
+
+        <div id="raag-practice-status" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+          <span id="raag-practice-text" class="font-body text-body-md text-light-on-surface">Listening for Raag notes...</span>
+          <span id="raag-practice-score" class="font-mono text-mono-lg text-light-primary tabular-nums">0%</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const ALL_RAAGS = [
+        "Abhogi", "Adana", "Ahir Bhairav", "Alhaiya Bilawal", "Asavari", "Bageshri", "Bahar", "Bairagi",
+        "Basant", "Basant Mukhari", "Bhairav", "Bhairavi", "Bhatiyar", "Bhimpalasi", "Bhopali", "Bibhas",
+        "Bihag", "Bilaskhani Todi", "Brindavani Sarang", "Chandrakauns", "Charukeshi", "Chhayanat", "Darbari Kanada", "Desh",
+        "Deshkar", "Devgandhar", "Dhanashree", "Durga", "Gara", "Gaud Malhar", "Gaud Sarang", "Gorakh Kalyan",
+        "Gujari Todi", "Gunakri", "Hamir", "Hamsadhwani", "Hindol", "Jaijaivanti", "Jaunpuri", "Jhinjhoti",
+        "Jog", "Jogkauns", "Kafi", "Kalavati", "Kalyan", "Kamod", "Kausi Kanada", "Kedar",
+        "Khamaj", "Khat", "Kirwani", "Komala Rishabh Asavari", "Lalit", "Madhuvanti", "Madhyamad Sarang", "Malgunji",
+        "Malkauns", "Mand", "Maru Bihag", "Marwa", "Megh", "Megh Malhar", "Miyan ki Malhar", "Miyan ki Todi",
+        "Multani", "Nand", "Nat Bhairav", "Nayaki Kanada", "Pahadi", "Paraj", "Patdeep", "Pilu",
+        "Puriya", "Puriya Dhanashree", "Puriya Kalyan", "Purvi", "Rageshree", "Ramdasi Malhar", "Ramkali", "Reva",
+        "Saraswati", "Shahana", "Shankara", "Shivaranjani", "Shree", "Shuddha Kalyan", "Shuddha Sarang", "Shyam Kalyan",
+        "Sindhura", "Sohini", "Sorath", "Suha", "Sukhia", "Surdasi Malhar", "Tilak Kamod", "Tilang",
+        "Todi", "Vachaspati", "Vibhas", "Yaman"
+      ];
+
+      const FEATURED = {
+        "Yaman": { arohan: "नि॒ रे ग म तीव्र प ध नि सां", avrohan: "सां नि ध प म तीव्र ग रे सा", chalan: "नि रे ग, म तीव्र ध नि सां, नि ध प, म तीव्र ग रे सा", vaadi: "ग • Ga", samvaadi: "नि • Ni", pradhan: "Pa-Pradhan", time: "Evening (6–9 PM)", semis: [0, 2, 4, 6, 7, 9, 11, 12] },
+        "Bhairav": { arohan: "सा रे॒ ग म प ध॒ नि सां", avrohan: "सां नि ध॒ प म ग रे॒ सा", chalan: "सा ग म प ध॒ प, म ग रे॒ सा", vaadi: "ध॒ • Komal Dha", samvaadi: "रे॒ • Komal Re", pradhan: "Ma-Pradhan", time: "Early Morning (4–7 AM)", semis: [0, 1, 4, 5, 7, 8, 11, 12] },
+        "Bhopali": { arohan: "सा रे ग प ध सां", avrohan: "सां ध प ग रे सा", chalan: "सा रे ग, प ग, ध प ग रे सा", vaadi: "ग • Ga", samvaadi: "ध • Dha", pradhan: "Pa-Pradhan", time: "Evening (6–9 PM)", semis: [0, 2, 4, 7, 9, 12] },
+        "Malkauns": { arohan: "सा ग॒ म ध॒ नि॒ सां", avrohan: "सां नि॒ ध॒ म ग॒ सा", chalan: "सा ग॒ म, ध॒ नि॒ ध॒ म, ग॒ म ग॒ सा", vaadi: "म • Ma", samvaadi: "सा • Sa", pradhan: "Ma-Pradhan", time: "Midnight (12–3 AM)", semis: [0, 3, 5, 8, 10, 12] },
+        "Bhimpalasi": { arohan: "नि॒ सा ग॒ म प नि॒ सां", avrohan: "सां नि॒ ध प म ग॒ रे सा", chalan: "नि॒ सा म, ग॒ म प, ग॒ म ग॒ रे सा", vaadi: "म • Ma", samvaadi: "सा • Sa", pradhan: "Ma-Pradhan", time: "Afternoon (1–4 PM)", semis: [0, 3, 5, 7, 10, 12] }
+      };
+
+      function getRaagData(name, index) {
+        if (FEATURED[name]) return { name, ...FEATURED[name] };
+        const isMa = index % 3 === 0;
+        return {
+          name,
+          arohan: "सा रे ग म प ध नि सां",
+          avrohan: "सां नि ध प म ग रे सा",
+          chalan: "सा रे ग म, प ध नि सां, प म ग रे सा",
+          vaadi: isMa ? "म • Ma" : "प • Pa",
+          samvaadi: "सा • Sa",
+          pradhan: isMa ? "Ma-Pradhan" : "Pa-Pradhan",
+          time: index % 2 === 0 ? "Evening (6–9 PM)" : "Morning (7–10 AM)",
+          semis: [0, 2, 4, 5, 7, 9, 11, 12]
+        };
+      }
+
+      const listView = document.getElementById('raag-list-view');
+      const detailView = document.getElementById('raag-detail-view');
+      const listEl = document.getElementById('raag-list');
+      const searchEl = document.getElementById('raag-search');
+      let currentRaag = null;
+      let audioCtx = null;
+
+      function renderList(filter = '') {
+        const q = filter.trim().toLowerCase();
+        const filtered = ALL_RAAGS.filter(r => r.toLowerCase().includes(q));
+        document.getElementById('raag-count-label').textContent = `${filtered.length} Raags`;
+        listEl.innerHTML = '';
+        filtered.forEach((name, idx) => {
+          const data = getRaagData(name, ALL_RAAGS.indexOf(name));
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change';
+          btn.innerHTML = `
+            <div class="flex flex-col">
+              <span class="font-body text-title-md text-light-on-surface">${name}</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">${data.pradhan} • ${data.time}</span>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+          `;
+          btn.addEventListener('click', () => openDetail(data));
+          listEl.appendChild(btn);
+        });
+      }
+
+      function openDetail(raag) {
+        currentRaag = raag;
+        listView.hidden = true;
+        detailView.hidden = false;
+        document.getElementById('raag-home-back-link').hidden = true;
+        document.getElementById('raag-back-btn').hidden = false;
+        document.getElementById('header-title').textContent = raag.name;
+        document.getElementById('header-sub').textContent = `${raag.pradhan} • ${raag.time}`;
+        document.getElementById('detail-name').textContent = raag.name;
+        document.getElementById('detail-pradhan').textContent = raag.pradhan;
+        document.getElementById('detail-time').textContent = raag.time;
+        document.getElementById('detail-vaadi').textContent = raag.vaadi;
+        document.getElementById('detail-samvaadi').textContent = raag.samvaadi;
+        document.getElementById('detail-arohan').textContent = raag.arohan;
+        document.getElementById('detail-avrohan').textContent = raag.avrohan;
+        document.getElementById('detail-chalan').textContent = raag.chalan;
+      }
+
+      document.getElementById('raag-back-btn').addEventListener('click', () => {
+        detailView.hidden = true;
+        listView.hidden = false;
+        document.getElementById('raag-back-btn').hidden = true;
+        document.getElementById('raag-home-back-link').hidden = false;
+        document.getElementById('header-title').textContent = 'Raag Library';
+        document.getElementById('header-sub').textContent = 'राग संग्रह • 100 Classical Raags';
+      });
+
+      searchEl.addEventListener('input', () => renderList(searchEl.value));
+
+      function playNote(freq, startTime, dur = 0.35) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(0.2, startTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + dur + 0.02);
+      }
+
+      document.getElementById('play-raag-btn').addEventListener('click', () => {
+        if (!currentRaag) return;
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const base = 138.59; // C#3
+        const aro = currentRaag.semis;
+        const avr = [...aro].reverse();
+        const chalan = [aro[0], aro[1], aro[2], aro[3], aro[2], aro[1], aro[0]];
+        const seq = [...aro, ...avr, ...chalan];
+        const now = audioCtx.currentTime;
+        seq.forEach((semi, idx) => {
+          playNote(base * Math.pow(2, semi / 12) * 2, now + idx * 0.36, 0.32);
+        });
+      });
+
+      document.getElementById('practice-raag-mic-btn').addEventListener('click', () => {
+        const statusEl = document.getElementById('raag-practice-status');
+        statusEl.hidden = false;
+        document.getElementById('raag-practice-text').textContent = `Listening for ${currentRaag ? currentRaag.name : 'Raag'} Swaras...`;
+        document.getElementById('raag-practice-score').textContent = '92%';
+      });
+
+      renderList();
+    })();
+  </script>
+
+
+</body></html>
